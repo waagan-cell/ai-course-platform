@@ -1,327 +1,196 @@
-export default function PremiumAICourseRedesign() {
+# Replace `src/app/page.tsx` with this interactive version
+
+```tsx
+'use client'
+
+import { useState } from 'react'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Progress } from '@/components/ui/progress'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+const modules = [
+  {
+    title: 'AI Foundations',
+    description: 'Learn core AI concepts, prompting, and workflows.',
+    progress: 72,
+  },
+  {
+    title: 'Automation Systems',
+    description: 'Build AI-assisted workflows and automations.',
+    progress: 41,
+  },
+  {
+    title: 'AI Product Building',
+    description: 'Create modern AI products and dashboards.',
+    progress: 18,
+  },
+]
+
+export default function HomePage() {
+  const [selectedModule, setSelectedModule] = useState(modules[0])
+  const [xp, setXp] = useState(240)
+
+  const completeLesson = () => {
+    setXp((prev) => prev + 25)
+  }
+
   return (
-    <div className="min-h-screen bg-[#0B1020] text-[#F5F7FF] font-sans">
-      <div className="max-w-7xl mx-auto px-6 py-10">
-        {/* HERO */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141B34] to-[#0F1529] p-10 shadow-2xl mb-8">
-          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,#7C5CFF,transparent_40%)]" />
+    <main className="min-h-screen bg-black text-white p-8">
+      <div className="max-w-7xl mx-auto space-y-8">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-5xl font-bold tracking-tight">
+              AI Transformation Platform
+            </h1>
+            <p className="text-zinc-400 mt-2 text-lg">
+              Build real AI leverage and modern product skills.
+            </p>
+          </div>
 
-          <div className="relative z-10 grid lg:grid-cols-2 gap-10 items-center">
-            <div>
-              <div className="inline-flex items-center rounded-full border border-[#7C5CFF]/30 bg-[#7C5CFF]/10 px-3 py-1 text-xs tracking-[0.18em] uppercase text-[#B7A8FF] mb-6">
-                90-Day AI Transformation Program
-              </div>
+          <Card className="bg-zinc-900 border-zinc-800 w-64">
+            <CardContent className="p-6 space-y-3">
+              <div className="text-sm text-zinc-400">Current XP</div>
+              <div className="text-4xl font-bold">{xp}</div>
+              <Progress value={(xp % 100)} />
+            </CardContent>
+          </Card>
+        </div>
 
-              <h1 className="text-5xl md:text-6xl font-semibold leading-[1.05] tracking-tight mb-6">
-                Become an AI
-                <br />
-                Transformation Advisor
-              </h1>
+        <Tabs defaultValue="dashboard" className="space-y-6">
+          <TabsList className="bg-zinc-900 border border-zinc-800">
+            <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+            <TabsTrigger value="roadmap">Roadmap</TabsTrigger>
+            <TabsTrigger value="prompts">Prompts</TabsTrigger>
+          </TabsList>
 
-              <p className="text-lg text-slate-300 leading-8 max-w-2xl mb-8">
-                A structured 90-day journey from enterprise SaaS operator to
-                AI-native advisor — combining technical fluency, systems design,
-                governance, and executive communication.
-              </p>
-
-              <div className="flex flex-wrap gap-4">
-                <button className="rounded-2xl bg-[#7C5CFF] hover:bg-[#8A6CFF] transition-all px-6 py-4 text-sm font-medium shadow-xl shadow-[#7C5CFF]/20">
-                  Continue Learning
-                </button>
-
-                <button className="rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all px-6 py-4 text-sm text-slate-200">
-                  View Roadmap
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                ['24%', 'Completed'],
-                ['12', 'Weeks'],
-                ['3', 'Transformation Phases'],
-                ['67', 'Tasks Finished'],
-              ].map(([value, label]) => (
-                <div
-                  key={label}
-                  className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6"
+          <TabsContent value="dashboard" className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {modules.map((module) => (
+                <Card
+                  key={module.title}
+                  className="bg-zinc-900 border-zinc-800 hover:border-zinc-600 transition cursor-pointer"
+                  onClick={() => setSelectedModule(module)}
                 >
-                  <div className="text-4xl font-semibold mb-2">{value}</div>
-                  <div className="text-sm text-slate-400">{label}</div>
-                </div>
+                  <CardContent className="p-6 space-y-4">
+                    <div>
+                      <h2 className="text-xl font-semibold">
+                        {module.title}
+                      </h2>
+                      <p className="text-zinc-400 mt-2 text-sm">
+                        {module.description}
+                      </p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Progress</span>
+                        <span>{module.progress}%</span>
+                      </div>
+                      <Progress value={module.progress} />
+                    </div>
+                  </CardContent>
+                </Card>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* CURRENT FOCUS */}
-        <section className="grid lg:grid-cols-[1.4fr_.6fr] gap-6 mb-8">
-          <div className="rounded-3xl border border-white/10 bg-[#11182D] p-8 shadow-xl">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <div className="text-xs uppercase tracking-[0.18em] text-slate-500 mb-2">
-                  Current Focus
-                </div>
-                <h2 className="text-3xl font-semibold">
-                  Week 3 — RAG & Enterprise Memory
-                </h2>
-              </div>
-
-              <div className="rounded-2xl bg-[#7C5CFF]/10 border border-[#7C5CFF]/20 px-4 py-3 text-sm text-[#CBBEFF]">
-                Phase 1 / Foundations
-              </div>
-            </div>
-
-            <div className="rounded-2xl bg-[#0C1224] border border-white/5 p-6 mb-6">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-sm text-slate-400">Weekly Progress</span>
-                <span className="text-sm text-slate-300">68%</span>
-              </div>
-
-              <div className="h-3 rounded-full bg-white/5 overflow-hidden">
-                <div className="h-full w-[68%] rounded-full bg-[#7C5CFF]" />
-              </div>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-4">
-              {[
-                ['Today’s Lesson', 'Vector Databases & Semantic Search'],
-                ['Estimated Time', '90 minutes'],
-                ['Outcome', 'Design enterprise knowledge systems'],
-              ].map(([title, value]) => (
-                <div
-                  key={title}
-                  className="rounded-2xl border border-white/5 bg-white/[0.03] p-5"
-                >
-                  <div className="text-xs uppercase tracking-[0.12em] text-slate-500 mb-3">
-                    {title}
+            <Card className="bg-zinc-900 border-zinc-800">
+              <CardContent className="p-8 space-y-6">
+                <div>
+                  <div className="text-sm text-zinc-400 mb-2">
+                    Selected Module
                   </div>
-                  <div className="text-base text-slate-100 leading-6">
-                    {value}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-3xl border border-white/10 bg-[#11182D] p-8 shadow-xl flex flex-col justify-between">
-            <div>
-              <div className="text-xs uppercase tracking-[0.18em] text-slate-500 mb-2">
-                Momentum
-              </div>
-
-              <h3 className="text-2xl font-semibold mb-6">
-                You’re building real advisory leverage.
-              </h3>
-
-              <div className="space-y-4">
-                {[
-                  'Technical fluency developing rapidly',
-                  'Enterprise strategy understanding increasing',
-                  'Portfolio assets now forming competitive moat',
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-3 text-slate-300"
-                  >
-                    <div className="w-2 h-2 rounded-full bg-[#7C5CFF] mt-2" />
-                    <div>{item}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 rounded-2xl bg-[#7C5CFF]/10 border border-[#7C5CFF]/20 p-5">
-              <div className="text-sm text-[#CBBEFF] mb-2">
-                Next Milestone
-              </div>
-              <div className="text-lg font-medium">
-                Build your first enterprise RAG architecture
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* PHASES */}
-        <section className="mb-10">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <div className="text-xs uppercase tracking-[0.18em] text-slate-500 mb-2">
-                Program Structure
-              </div>
-              <h2 className="text-3xl font-semibold">Transformation Roadmap</h2>
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-6">
-            {[
-              {
-                phase: 'Phase 1',
-                title: 'AI Foundations',
-                desc: 'Fluency, systems thinking, enterprise AI understanding.',
-              },
-              {
-                phase: 'Phase 2',
-                title: 'Building Systems',
-                desc: 'Automation, RAG, workflows, AI architecture.',
-              },
-              {
-                phase: 'Phase 3',
-                title: 'AI Advisory',
-                desc: 'Governance, ROI, strategy, executive positioning.',
-              },
-            ].map((phase) => (
-              <div
-                key={phase.title}
-                className="group rounded-3xl border border-white/10 bg-[#11182D] p-8 hover:border-[#7C5CFF]/30 transition-all duration-300 hover:-translate-y-1"
-              >
-                <div className="text-sm text-[#B7A8FF] mb-4">{phase.phase}</div>
-
-                <h3 className="text-2xl font-semibold mb-4 group-hover:text-[#D6CCFF] transition-colors">
-                  {phase.title}
-                </h3>
-
-                <p className="text-slate-400 leading-7 text-sm">
-                  {phase.desc}
-                </p>
-
-                <div className="mt-8 flex items-center justify-between">
-                  <span className="text-sm text-slate-500">4 weeks</span>
-                  <span className="text-sm text-[#B7A8FF]">
-                    View phase →
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* WEEK MODULES */}
-        <section>
-          <div className="mb-6">
-            <div className="text-xs uppercase tracking-[0.18em] text-slate-500 mb-2">
-              Weekly Modules
-            </div>
-            <h2 className="text-3xl font-semibold">Learning Journey</h2>
-          </div>
-
-          <div className="space-y-6">
-            {[
-              {
-                week: 'Week 1',
-                title: 'What AI Really Is',
-                lessons: 5,
-                progress: '100%',
-                active: false,
-              },
-              {
-                week: 'Week 2',
-                title: 'LLMs, Hallucinations & Economics',
-                lessons: 5,
-                progress: '92%',
-                active: false,
-              },
-              {
-                week: 'Week 3',
-                title: 'RAG, Vector Databases & AI Memory',
-                lessons: 5,
-                progress: '68%',
-                active: true,
-              },
-            ].map((week) => (
-              <div
-                key={week.title}
-                className={`rounded-3xl border transition-all duration-300 overflow-hidden ${
-                  week.active
-                    ? 'border-[#7C5CFF]/30 bg-[#121A31] shadow-2xl shadow-[#7C5CFF]/5'
-                    : 'border-white/10 bg-[#11182D]'
-                }`}
-              >
-                <div className="p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                  <div>
-                    <div className="text-sm text-[#B7A8FF] mb-3">
-                      {week.week}
-                    </div>
-
-                    <h3 className="text-2xl font-semibold mb-3">
-                      {week.title}
-                    </h3>
-
-                    <div className="flex items-center gap-4 text-sm text-slate-400">
-                      <span>{week.lessons} lessons</span>
-                      <span>•</span>
-                      <span>{week.progress} complete</span>
-                    </div>
-                  </div>
-
-                  <button className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all px-5 py-4 text-sm w-full lg:w-auto">
-                    Continue Week
-                  </button>
+                  <h2 className="text-3xl font-bold">
+                    {selectedModule.title}
+                  </h2>
+                  <p className="text-zinc-400 mt-3 max-w-2xl">
+                    {selectedModule.description}
+                  </p>
                 </div>
 
-                {week.active && (
-                  <div className="border-t border-white/5 bg-[#0C1224] p-8">
-                    <div className="space-y-4">
-                      {[
-                        {
-                          day: 'Day 15',
-                          title: 'RAG — Retrieval Augmented Generation',
-                          status: 'Completed',
-                        },
-                        {
-                          day: 'Day 16',
-                          title: 'Vector Databases & Semantic Search',
-                          status: 'In Progress',
-                        },
-                        {
-                          day: 'Day 17',
-                          title: 'Enterprise Knowledge Management',
-                          status: 'Locked',
-                        },
-                      ].map((lesson) => (
-                        <div
-                          key={lesson.title}
-                          className="group rounded-2xl border border-white/5 bg-white/[0.03] p-6 hover:bg-white/[0.05] transition-all cursor-pointer"
-                        >
-                          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            <div>
-                              <div className="text-sm text-[#B7A8FF] mb-2">
-                                {lesson.day}
-                              </div>
+                <div className="flex gap-4">
+                  <Button onClick={completeLesson}>
+                    Complete Lesson (+25 XP)
+                  </Button>
 
-                              <div className="text-xl font-medium mb-3 group-hover:text-[#E8E2FF] transition-colors">
-                                {lesson.title}
-                              </div>
+                  <Button variant="secondary">
+                    Continue Learning
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-                              <div className="text-sm text-slate-400 leading-6 max-w-2xl">
-                                Understand how enterprise AI systems retrieve,
-                                structure, and reason across large knowledge
-                                bases using embeddings and semantic retrieval.
-                              </div>
-                            </div>
+          <TabsContent value="roadmap">
+            <Card className="bg-zinc-900 border-zinc-800">
+              <CardContent className="p-8 space-y-6">
+                <h2 className="text-3xl font-bold">90-Day AI Roadmap</h2>
 
-                            <div
-                              className={`rounded-xl px-4 py-2 text-sm border ${
-                                lesson.status === 'Completed'
-                                  ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'
-                                  : lesson.status === 'In Progress'
-                                  ? 'bg-[#7C5CFF]/10 border-[#7C5CFF]/20 text-[#D6CCFF]'
-                                  : 'bg-white/5 border-white/10 text-slate-400'
-                              }`}
-                            >
-                              {lesson.status}
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                <div className="space-y-4">
+                  <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+                    Phase 1 — AI Fundamentals
                   </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
+
+                  <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+                    Phase 2 — Workflow Automation
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+                    Phase 3 — Product Building
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="prompts">
+            <Card className="bg-zinc-900 border-zinc-800">
+              <CardContent className="p-8 space-y-6">
+                <h2 className="text-3xl font-bold">AI Prompt Library</h2>
+
+                <div className="space-y-4">
+                  <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 font-mono text-sm">
+                    Create a 30-day AI learning plan optimized for execution.
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 font-mono text-sm">
+                    Turn this idea into a SaaS roadmap with monetization.
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </div>
-    </div>
+    </main>
   )
 }
+```
+
+# Then do this
+
+## 1. Open:
+
+```bash
+src/app/page.tsx
+```
+
+## 2. Delete everything
+
+## 3. Paste this code
+
+## 4. Save with:
+
+```bash
+CTRL + S
+```
+
+## 5. Push live
+
+```bash
+git add .
+git commit -m "Added interactive dashboard"
+git push
+```
+
+Vercel will automatically redeploy the updated interactive version.
