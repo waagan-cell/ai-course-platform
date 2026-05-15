@@ -4,226 +4,196 @@ import { useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@/components/ui/tabs'
 
 const modules = [
   {
     title: 'AI Foundations',
-    description: 'Learn core AI concepts, prompting, and workflows.',
     progress: 72,
   },
   {
     title: 'Automation Systems',
-    description: 'Build AI-assisted workflows and automations.',
     progress: 41,
   },
   {
     title: 'AI Product Building',
-    description: 'Create modern AI products and dashboards.',
     progress: 18,
   },
 ]
 
 export default function HomePage() {
-  const [selectedModule, setSelectedModule] = useState(modules[0])
   const [xp, setXp] = useState(240)
 
-  const completeLesson = () => {
-    setXp((prev) => prev + 25)
-  }
-
   return (
-    <main className="min-h-screen bg-black text-white p-8">
-      <div className="max-w-7xl mx-auto space-y-8">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div>
-            <h1 className="text-5xl font-bold tracking-tight">
-              AI Transformation Platform
-            </h1>
+    <main className="min-h-screen bg-gradient-to-br from-zinc-100 via-white to-zinc-200 text-zinc-900">
+      <div className="flex">
+        {/* Sidebar */}
+        <aside className="hidden md:flex w-72 min-h-screen border-r border-zinc-200 bg-white/70 backdrop-blur-xl p-8 flex-col justify-between">
+          <div className="space-y-10">
+            <div>
+              <div className="text-2xl font-semibold tracking-tight">
+                AI Academy
+              </div>
 
-            <p className="text-zinc-400 mt-3 text-lg">
-              Build real AI leverage and modern product skills.
-            </p>
+              <div className="text-sm text-zinc-500 mt-2">
+                Premium AI learning platform
+              </div>
+            </div>
+
+            <nav className="space-y-3">
+              <div className="px-4 py-3 rounded-2xl bg-zinc-900 text-white font-medium">
+                Dashboard
+              </div>
+
+              <div className="px-4 py-3 rounded-2xl hover:bg-zinc-100 transition cursor-pointer">
+                Roadmap
+              </div>
+
+              <div className="px-4 py-3 rounded-2xl hover:bg-zinc-100 transition cursor-pointer">
+                Prompt Library
+              </div>
+
+              <div className="px-4 py-3 rounded-2xl hover:bg-zinc-100 transition cursor-pointer">
+                AI Tools
+              </div>
+            </nav>
           </div>
 
-          <Card className="bg-zinc-900 border-zinc-800 w-full md:w-72">
+          <Card className="border-0 shadow-xl shadow-black/5 rounded-3xl bg-white/80 backdrop-blur-xl">
             <CardContent className="p-6 space-y-4">
-              <div className="text-sm text-zinc-400">
+              <div className="text-sm text-zinc-500">
                 Current XP
               </div>
 
-              <div className="text-5xl font-bold">
+              <div className="text-5xl font-semibold tracking-tight">
                 {xp}
               </div>
 
               <Progress value={xp % 100} />
             </CardContent>
           </Card>
-        </div>
+        </aside>
 
-        <Tabs
-          defaultValue="dashboard"
-          className="space-y-6"
-        >
-          <TabsList className="bg-zinc-900 border border-zinc-800">
-            <TabsTrigger value="dashboard">
-              Dashboard
-            </TabsTrigger>
+        {/* Main Content */}
+        <div className="flex-1">
+          <div className="max-w-6xl mx-auto px-6 py-10 md:px-10 md:py-14">
+            {/* Hero */}
+            <div className="space-y-6">
+              <div className="inline-flex items-center rounded-full bg-white/70 border border-zinc-200 px-4 py-2 text-sm backdrop-blur-xl shadow-sm">
+                AI Product Builder Track
+              </div>
 
-            <TabsTrigger value="roadmap">
-              Roadmap
-            </TabsTrigger>
+              <div className="space-y-4">
+                <h1 className="text-6xl md:text-7xl font-semibold tracking-tight leading-none max-w-4xl">
+                  Learn AI like a modern product creator.
+                </h1>
 
-            <TabsTrigger value="prompts">
-              Prompts
-            </TabsTrigger>
-          </TabsList>
+                <p className="text-xl text-zinc-500 max-w-2xl leading-relaxed">
+                  Build leverage through automation, AI systems,
+                  workflows and modern digital products.
+                </p>
+              </div>
 
-          <TabsContent
-            value="dashboard"
-            className="space-y-6"
-          >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Button
+                  className="rounded-2xl px-6 py-6 text-base"
+                  onClick={() => setXp((prev) => prev + 25)}
+                >
+                  Complete Lesson
+                </Button>
+
+                <Button
+                  variant="secondary"
+                  className="rounded-2xl px-6 py-6 text-base"
+                >
+                  Continue Learning
+                </Button>
+              </div>
+            </div>
+
+            {/* Modules */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
               {modules.map((module) => (
                 <Card
                   key={module.title}
-                  onClick={() => setSelectedModule(module)}
-                  className={`cursor-pointer transition-all hover:border-zinc-500 bg-zinc-900 border-zinc-800 ${
-                    selectedModule.title === module.title
-                      ? 'ring-2 ring-white'
-                      : ''
-                  }`}
+                  className="group border-0 rounded-3xl bg-white/70 backdrop-blur-xl shadow-xl shadow-black/5 hover:shadow-2xl hover:scale-[1.02] transition-all duration-300"
                 >
-                  <CardContent className="p-6 space-y-5">
-                    <div>
-                      <h2 className="text-2xl font-semibold">
+                  <CardContent className="p-8 space-y-6">
+                    <div className="space-y-3">
+                      <div className="text-2xl font-semibold tracking-tight">
                         {module.title}
-                      </h2>
+                      </div>
 
-                      <p className="text-zinc-400 mt-3 text-sm leading-relaxed">
-                        {module.description}
-                      </p>
+                      <div className="text-zinc-500 leading-relaxed">
+                        Structured AI learning modules focused on
+                        execution and real-world leverage.
+                      </div>
                     </div>
 
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
+                    <div className="space-y-3">
+                      <div className="flex justify-between text-sm text-zinc-500">
                         <span>Progress</span>
                         <span>{module.progress}%</span>
                       </div>
 
                       <Progress value={module.progress} />
                     </div>
+
+                    <Button
+                      variant="secondary"
+                      className="w-full rounded-2xl"
+                    >
+                      Open Module
+                    </Button>
                   </CardContent>
                 </Card>
               ))}
             </div>
 
-            <Card className="bg-zinc-900 border-zinc-800">
-              <CardContent className="p-8 space-y-6">
-                <div>
-                  <div className="text-sm text-zinc-400 mb-2">
-                    Selected Module
+            {/* Bottom Section */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16">
+              <Card className="border-0 rounded-3xl bg-white/70 backdrop-blur-xl shadow-xl shadow-black/5">
+                <CardContent className="p-8 space-y-5">
+                  <div className="text-3xl font-semibold tracking-tight">
+                    90-Day Roadmap
                   </div>
 
-                  <h2 className="text-4xl font-bold">
-                    {selectedModule.title}
-                  </h2>
-
-                  <p className="text-zinc-400 mt-4 max-w-3xl text-lg leading-relaxed">
-                    {selectedModule.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-4">
-                  <Button onClick={completeLesson}>
-                    Complete Lesson (+25 XP)
-                  </Button>
-
-                  <Button variant="secondary">
-                    Continue Learning
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="roadmap">
-            <Card className="bg-zinc-900 border-zinc-800">
-              <CardContent className="p-8 space-y-8">
-                <h2 className="text-4xl font-bold">
-                  90-Day AI Roadmap
-                </h2>
-
-                <div className="space-y-4">
-                  <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
-                    <div className="font-semibold text-xl">
+                  <div className="space-y-4 text-zinc-600">
+                    <div>
                       Phase 1 — AI Fundamentals
                     </div>
 
-                    <div className="text-zinc-400 mt-2">
-                      Prompting, LLM workflows, AI tooling,
-                      productivity systems.
-                    </div>
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
-                    <div className="font-semibold text-xl">
-                      Phase 2 — Workflow Automation
+                    <div>
+                      Phase 2 — Automation Systems
                     </div>
 
-                    <div className="text-zinc-400 mt-2">
-                      Automations, integrations, operational
-                      leverage and AI systems.
+                    <div>
+                      Phase 3 — AI Product Building
                     </div>
                   </div>
+                </CardContent>
+              </Card>
 
-                  <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
-                    <div className="font-semibold text-xl">
-                      Phase 3 — Product Building
+              <Card className="border-0 rounded-3xl bg-white/70 backdrop-blur-xl shadow-xl shadow-black/5">
+                <CardContent className="p-8 space-y-5">
+                  <div className="text-3xl font-semibold tracking-tight">
+                    Prompt Library
+                  </div>
+
+                  <div className="space-y-4 text-sm text-zinc-600">
+                    <div className="rounded-2xl bg-zinc-100 p-4">
+                      Create a monetizable AI SaaS roadmap.
                     </div>
 
-                    <div className="text-zinc-400 mt-2">
-                      Build modern AI products, dashboards and
-                      monetizable tools.
+                    <div className="rounded-2xl bg-zinc-100 p-4">
+                      Analyze my workflow and automate repetitive
+                      tasks using AI.
                     </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="prompts">
-            <Card className="bg-zinc-900 border-zinc-800">
-              <CardContent className="p-8 space-y-8">
-                <h2 className="text-4xl font-bold">
-                  AI Prompt Library
-                </h2>
-
-                <div className="space-y-4">
-                  <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 font-mono text-sm">
-                    Create a 30-day AI learning plan optimized
-                    for execution and business leverage.
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 font-mono text-sm">
-                    Turn this idea into a SaaS roadmap with
-                    monetization strategy and MVP scope.
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 font-mono text-sm">
-                    Analyze my workflow and identify the top 5
-                    opportunities for AI automation.
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
   )
